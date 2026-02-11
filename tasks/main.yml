@@ -1,0 +1,19 @@
+---
+# tasks file for test
+- name: Install Apache httpd
+  ansible.builtin.yum:
+    name: httpd
+    state: present
+    update_cache: yes
+- name: Start and enable Apache httpd service
+  ansible.builtin.service:
+    name: httpd
+    state: started
+    enabled: yes
+- name: Copy file with owner and permissions
+  ansible.builtin.copy:
+    src: files/index.html
+    dest: /var/www/html/index.html
+    owner: root
+    group: root
+    mode: '0644'
